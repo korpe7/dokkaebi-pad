@@ -96,6 +96,7 @@
     font-weight: 400;
     line-height: 1.1;
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .hero-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .win-label { font-size: 16px; font-weight: 800; color: #FFE08A; white-space: nowrap; letter-spacing: -0.01em; }
@@ -486,11 +487,15 @@
     .zodiac-grid { gap: 4px; }
     .algo-grid { gap: 4px; }
     .algo-btn { min-height: 44px; }
-    .hero { flex-wrap: nowrap; padding: 4px 12px; gap: 6px; }
-    .hero-title { font-size: 34px; }
-    .hero-right { gap: 3px; }
+    .hero { flex-wrap: nowrap; padding: 4px 12px; gap: 4px; }
+    .hero-left { gap: 6px; }
+    .hero-mascot { width: 36px; }
+    .hero-title { font-size: 28px; }
+    .hero-right { gap: 2px; }
+    .win-label { font-size: 15px; }
     .win-balls { gap: 2px; }
-    .reset-btn { padding: 0 8px; }
+    .wball { width: 27px; height: 27px; font-size: 15.5px; }
+    .reset-btn { padding: 0 8px; font-size: 14px; }
     .machine-head { padding: 5px 10px; gap: 8px; }
     .machine-svg-wrap { width: 72px; height: 76px; }
     .machine-title-row { gap: 6px; }
@@ -506,7 +511,7 @@
 
   /* Shorter wide screens: keep every card on one screen without clipping */
   @media (min-width: 820px) and (max-height: 485px) {
-    .hero-title { font-size: 30px; }
+    .hero-title { font-size: 28px; }
     .card { padding: 5px 12px; }
     .sec-title { font-size: 17px; }
     .step-badge { width: 22px; height: 22px; font-size: 13px; }
@@ -569,8 +574,8 @@
     .col-right { gap: 10px; }
     .card { padding: 12px 16px; }
     .hero { padding: 6px 10px; }
-    .hero-title { font-size: 36px; }
-    .reset-btn { height: 38px; padding: 0 10px; font-size: 15px; }
+    .hero-title { font-size: 30px; }
+    .reset-btn { height: 38px; padding: 0 8px; font-size: 14px; }
     .sec-head { margin-bottom: 6px; }
     .sec-title { font-size: 21px; }
     .step-badge { width: 28px; height: 28px; font-size: 16px; }
