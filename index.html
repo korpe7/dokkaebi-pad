@@ -86,8 +86,8 @@
     gap: 6px 8px;
     flex-shrink: 0;
   }
-  .hero-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .hero-left > div { min-width: 0; overflow: hidden; }
+  .hero-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; }
+  .hero-left > div { min-width: 0; }
   .hero-mascot { width: 40px; height: auto; flex-shrink: 0; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.4)); }
   .hero-title {
     margin: 0;
@@ -98,8 +98,8 @@
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .hero-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .win-label { font-size: 16px; font-weight: 800; color: #FFE08A; white-space: nowrap; letter-spacing: -0.01em; }
+  .hero-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; }
+  .win-label { font-size: 16px; font-weight: 800; color: #FFE08A; white-space: nowrap; letter-spacing: -0.01em; line-height: 1.08; text-align: center; }
   .win-balls { display: flex; align-items: center; gap: 3px; }
   .win-plus { font-size: 17px; font-weight: 800; color: #FFE08A; line-height: 1; margin: 0 1px; }
   .wball {
@@ -127,6 +127,12 @@
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.08;
+    text-align: center;
   }
   .reset-btn:active { transform: scale(0.96); }
 
@@ -487,15 +493,21 @@
     .zodiac-grid { gap: 4px; }
     .algo-grid { gap: 4px; }
     .algo-btn { min-height: 44px; }
-    .hero { flex-wrap: nowrap; padding: 4px 12px; gap: 4px; }
+    .algo-t { font-size: 21px; }
+    .algo-s { font-size: 16.5px; }
+    .z-btn { min-height: 60px; padding: 4px 3px; }
+    .z-emo { font-size: 23px; }
+    .z-name { font-size: 17px; }
+    .hero { flex-wrap: wrap; padding: 4px 12px; gap: 2px 4px; }
     .hero-left { gap: 6px; }
-    .hero-mascot { width: 36px; }
-    .hero-title { font-size: 28px; }
+    .hero-mascot { width: clamp(30px, 2.8vw, 36px); }
+    .hero-title { font-size: clamp(23px, 2.19vw, 28px); }
     .hero-right { gap: 2px; }
-    .win-label { font-size: 15px; }
+    .win-label { font-size: clamp(13px, 1.2vw, 15px); }
     .win-balls { gap: 2px; }
-    .wball { width: 27px; height: 27px; font-size: 15.5px; }
-    .reset-btn { padding: 0 8px; font-size: 14px; }
+    .win-plus { font-size: clamp(13px, 1.33vw, 17px); }
+    .wball { width: clamp(21px, 2.11vw, 27px); height: clamp(21px, 2.11vw, 27px); font-size: clamp(12.5px, 1.21vw, 15.5px); }
+    .reset-btn { height: auto; min-height: 36px; padding: 2px 7px; font-size: clamp(12.5px, 1.09vw, 14px); }
     .machine-head { padding: 5px 10px; gap: 8px; }
     .machine-svg-wrap { width: 72px; height: 76px; }
     .machine-title-row { gap: 6px; }
@@ -511,7 +523,7 @@
 
   /* Shorter wide screens: keep every card on one screen without clipping */
   @media (min-width: 820px) and (max-height: 485px) {
-    .hero-title { font-size: 28px; }
+    .hero-title { font-size: clamp(22px, 2.19vw, 28px); }
     .card { padding: 5px 12px; }
     .sec-title { font-size: 17px; }
     .step-badge { width: 22px; height: 22px; font-size: 13px; }
@@ -574,16 +586,17 @@
     .col-right { gap: 10px; }
     .card { padding: 12px 16px; }
     .hero { padding: 6px 10px; }
-    .hero-title { font-size: 30px; }
-    .reset-btn { height: 38px; padding: 0 8px; font-size: 14px; }
+    .hero-title { font-size: clamp(24px, 2.34vw, 30px); }
+    .win-label { font-size: clamp(14px, 1.25vw, 16px); }
+    .reset-btn { min-height: 40px; padding: 3px 8px; font-size: clamp(12.5px, 1.09vw, 14px); }
     .sec-head { margin-bottom: 6px; }
     .sec-title { font-size: 21px; }
     .step-badge { width: 28px; height: 28px; font-size: 16px; }
     .sec-note { font-size: 17px; }
     .zodiac-grid { gap: 6px; }
-    .z-btn { min-height: 56px; padding: 5px 3px; }
-    .z-emo { font-size: 23px; }
-    .z-name { font-size: 17.5px; }
+    .z-btn { min-height: clamp(62px, 5.8vw, 74px); padding: 5px 3px; }
+    .z-emo { font-size: clamp(24px, 2.19vw, 28px); }
+    .z-name { font-size: clamp(17.5px, 1.56vw, 20px); }
     .fort-box { padding: 8px 13px; gap: 4px; margin-top: 6px; }
     .fort-who { font-size: 19px; }
     .fort-stars { font-size: 17.5px; }
@@ -591,8 +604,8 @@
     .fort-msg { font-size: 18.5px; }
     .algo-grid { gap: 6px; }
     .algo-btn { min-height: 54px; padding: 6px 12px; }
-    .algo-t { font-size: 20px; }
-    .algo-s { font-size: 16px; }
+    .algo-t { font-size: clamp(21px, 2.03vw, 26px); }
+    .algo-s { font-size: clamp(17px, 1.56vw, 20px); }
     .machine-card { padding: 10px 14px; gap: 8px; }
     .machine-head { padding: 8px 12px; gap: 12px; }
     .machine-svg-wrap { width: 88px; height: 92px; }
@@ -605,6 +618,32 @@
     .ball { width: 60px; height: 60px; font-size: 29px; }
     .notice-card { padding: 10px 14px; }
     .notice-txt { font-size: 32px; }
+  }
+
+  /* Narrow landscape (820~1000px wide): slightly smaller pick-method text so nothing clips */
+  @media (min-width: 820px) and (max-width: 1000px) {
+    .algo-t { font-size: 17px; }
+    .algo-s { font-size: 14px; }
+  }
+  @media (min-width: 820px) and (max-width: 940px) {
+    .z-name { font-size: 13.5px; }
+    .z-emo { font-size: 18px; }
+  }
+
+  /* Narrow landscape (820~1220px wide): scale the right column down so the number balls and notice never spill */
+  @media (min-width: 820px) and (max-width: 1220px) {
+    .machine-svg-wrap { width: clamp(56px, 5.63vw, 72px); height: clamp(60px, 5.94vw, 76px); }
+    .machine-head { padding: 4px clamp(8px, 0.94vw, 12px); gap: clamp(6px, 0.75vw, 8px); }
+    .machine-title-row .step-badge { width: clamp(22px, 2.03vw, 26px); height: clamp(22px, 2.03vw, 26px); font-size: clamp(13px, 1.25vw, 16px); }
+    .reason-txt { font-size: clamp(15px, 1.48vw, 19px); }
+    .draw-btn { height: clamp(44px, 4.38vw, 56px); font-size: clamp(16px, 1.72vw, 22px); }
+    .games-box { gap: clamp(4px, 0.47vw, 5px); }
+    .game-line { padding: 3px clamp(6px, 0.94vw, 12px); }
+    .game-tag { width: clamp(20px, 2.34vw, 30px); font-size: clamp(18px, 2.03vw, 26px); }
+    .balls { gap: clamp(4px, 0.625vw, 8px); }
+    .ball { width: clamp(34px, 4.375vw, 56px); height: clamp(34px, 4.375vw, 56px); font-size: clamp(16px, 2.11vw, 27px); }
+    .notice-card { padding: 8px clamp(8px, 0.94vw, 12px); }
+    .notice-txt { font-size: clamp(19px, 2.36vw, 30px); }
   }
 </style>
 <link rel="manifest" href="./manifest.json">
@@ -627,7 +666,7 @@
         </div>
       </div>
       <div class="hero-right">
-        <span class="win-label">1255회 1등</span>
+        <span class="win-label">1255회<br>1등</span>
         <div class="win-balls" role="img" aria-label="1255회 1등 번호 4, 14, 16, 23, 31, 45 보너스 27">
           <span class="wball b1">4</span>
           <span class="wball b2">14</span>
@@ -638,7 +677,7 @@
           <span class="win-plus">+</span>
           <span class="wball b3">27</span>
         </div>
-        <button type="button" class="reset-btn" id="resetBtn">처음으로</button>
+        <button type="button" class="reset-btn" id="resetBtn">처음<br>으로</button>
       </div>
     </section>
 
