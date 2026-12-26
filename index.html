@@ -19,6 +19,8 @@
     --sel-bg: #B45309;
     --sel-fg: #FFFFFF;
     --sel-border: #FDE68A;
+    --blink-red: #D90429;
+    --blink-glow: rgba(217, 4, 41, 0.45);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -35,6 +37,8 @@
       --sel-bg: #F59E0B;
       --sel-fg: #111214;
       --sel-border: #FDE68A;
+      --blink-red: #FF453A;
+      --blink-glow: rgba(255, 69, 58, 0.6);
     }
   }
   * { box-sizing: border-box; }
@@ -159,6 +163,7 @@
     flex-shrink: 0;
   }
   .step-badge.acc { background: var(--sel-bg); color: var(--sel-fg); }
+  .sec-title .step-badge { text-shadow: none; }
   .sec-note { font-size: 16px; color: var(--quiet); font-weight: 700; white-space: nowrap; }
 
   /* 12 Zodiac */
@@ -266,7 +271,7 @@
   }
   .algo-t { font-size: 18px; font-weight: 800; line-height: 1.14; white-space: nowrap; }
   .algo-s { font-size: 14.5px; color: var(--quiet); line-height: 1.16; font-weight: 600; white-space: nowrap; }
-  .algo-btn.active .algo-s { color: var(--sel-fg); opacity: 0.92; }
+  .algo-btn.active .algo-s { color: inherit; opacity: 0.92; }
 
   /* Sub modal (dream / mood chips) */
   .sub-modal-backdrop {
@@ -387,34 +392,51 @@
   .draw-btn:active { transform: scale(0.97); }
   .draw-btn.accent { background: var(--sel-bg); color: var(--sel-fg); }
 
-  /* 은은한 호흡 펄스(시선 유도용) — 네 곳의 주기·시작 지연을 서로 다르게 둬서 동시에 깜빡이지 않게 한다.
-     밝기는 기준 상태보다 어둡게 내려가지 않으므로 가독성·대비는 그대로다.
+  /* 빨간 글씨 깜빡임(시선 유도용) — 네 곳의 주기·시작 지연을 서로 다르게 둬서 동시에 깜빡이지 않게 한다.
+     한 주기에 한 번, 글자 색이 선명한 빨강으로 또렷하게 바뀌었다가 제자리 색으로 돌아온다.
+     - 어두운 바탕(헤더·다크 모드 글씨)에는 밝은 빨강(#FF453A), 밝은 바탕에는 진한 빨강(#D90429).
+     - 주황/노랑으로 꽉 찬 선택 버튼·추첨 버튼은 빨간 글씨가 묻히므로, 빨간 순간에만 바탕이 밝은 분홍빛(
+       #FFF2EF)으로 바뀌어 빨간 글씨가 또렷하게 보인다(빨간 테두리·글로우 동반).
+     - 완전히 사라지는(opacity 0) 순간은 없다. 기준 상태는 원래 색 그대로라 항상 읽힌다.
+     - 0.43~0.91Hz(초당 3회 미만)로 광과민 안전 기준 안.
      (화면 흐림 방지는 JS의 Screen Wake Lock이 담당) */
   @keyframes heroPulse {
-    0%, 100% { text-shadow: 0 0 5px rgba(255, 224, 138, 0.15), 0 1px 2px rgba(0, 0, 0, 0.35); }
-    50% { text-shadow: 0 0 14px rgba(255, 224, 138, 0.95), 0 0 30px rgba(255, 186, 72, 0.6), 0 1px 2px rgba(0, 0, 0, 0.35); }
+    0%, 46%, 100% { color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 rgba(255, 69, 58, 0); }
+    8%, 30% { color: #FF453A; text-shadow: 0 0 14px rgba(255, 69, 58, 0.9), 0 0 30px rgba(255, 59, 48, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35); }
   }
   @keyframes secTitlePulse {
-    0%, 100% { color: var(--text); text-shadow: 0 0 0 rgba(245, 158, 11, 0); }
-    50% { color: var(--accent); text-shadow: 0 0 10px rgba(245, 158, 11, 0.55); }
+    0%, 46%, 100% { color: var(--text); text-shadow: 0 0 0 var(--blink-glow); }
+    8%, 30% { color: var(--blink-red); text-shadow: 0 0 10px var(--blink-glow); }
   }
   @keyframes algoPulse {
-    0%, 100% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 0 0 rgba(253, 230, 138, 0); }
-    50% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), 0 0 0 4px rgba(253, 230, 138, 0.8), 0 0 22px 6px rgba(245, 158, 11, 0.55); }
+    0%, 46%, 100% {
+      background-color: var(--sel-bg); color: var(--sel-fg); border-color: var(--sel-border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 0 0 rgba(255, 59, 48, 0);
+    }
+    8%, 30% {
+      background-color: #FFF2EF; color: #D90429; border-color: #FF3B30;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 0 4px rgba(255, 59, 48, 0.9), 0 0 24px 6px rgba(255, 59, 48, 0.55);
+    }
   }
   @keyframes reasonPulse {
-    0%, 100% { color: var(--text); text-shadow: 0 0 0 rgba(245, 158, 11, 0); }
-    50% { color: var(--accent); text-shadow: 0 0 12px rgba(245, 158, 11, 0.55); }
+    0%, 46%, 100% { color: var(--text); text-shadow: 0 0 0 var(--blink-glow); }
+    8%, 30% { color: var(--blink-red); text-shadow: 0 0 12px var(--blink-glow); }
   }
   @keyframes drawBtnPulse {
-    0%, 100% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14), 0 0 0 0 rgba(245, 158, 11, 0); }
-    50% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), 0 0 18px 3px rgba(245, 158, 11, 0.65); }
+    0%, 46%, 100% {
+      background-color: var(--sel-bg); color: var(--sel-fg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14), 0 0 0 0 rgba(255, 59, 48, 0);
+    }
+    8%, 30% {
+      background-color: #FFF2EF; color: #D90429;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), 0 0 0 4px rgba(255, 59, 48, 0.9), 0 0 22px 5px rgba(255, 59, 48, 0.5);
+    }
   }
-  .hero-title { animation: heroPulse 2s ease-in-out 0s infinite; }
-  .algo-card .sec-title { animation: secTitlePulse 3.8s ease-in-out 1.3s infinite; }
-  .algo-btn.active { animation: algoPulse 2.6s ease-in-out 0.5s infinite; }
-  #reasonTxt { animation: reasonPulse 2.6s ease-in-out 0.5s infinite; }
-  #drawBtn { animation: drawBtnPulse 3.2s ease-in-out 1.9s infinite; }
+  .hero-title { animation: heroPulse 1.1s ease-in-out 0s infinite; }
+  .algo-card .sec-title { animation: secTitlePulse 1.5s ease-in-out 0.45s infinite; }
+  .algo-btn.active { animation: algoPulse 1.9s ease-in-out 0.9s infinite; }
+  #reasonTxt { animation: reasonPulse 1.9s ease-in-out 0.9s infinite; }
+  #drawBtn { animation: drawBtnPulse 2.3s ease-in-out 1.6s infinite; }
 
   .games-box {
     display: flex;
