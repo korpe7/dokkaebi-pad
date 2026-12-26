@@ -1262,6 +1262,7 @@
   function restartIdle() {
     idleDeadline = Date.now() + IDLE_MS;
     startIdleInterval();
+    acquireWakeLock(); // 무동작 자동 초기화 직후에도 화면 유지를 다시 잡는다
   }
 
   function touchIdle() {
@@ -1271,6 +1272,55 @@
   ["click", "touchstart"].forEach(function (ev) {
     document.addEventListener(ev, touchIdle, { passive: true });
   });
+
+  // ---------- 화면 유지 (Screen Wake Lock) ----------
+  // 충전 중이어도 자동 꺼짐 시간이 되면 태블릿이 화면을 흐리게(어둡게) 만들기 때문에,
+  // 페이지가 보이는 동안 화면 잠금을 잡아 둔다. 지원하지 않거나 거절돼도 조용히 넘어간다.
+  var wakeLockSentinel = null;
+  var wakeLockBusy = false;
+
+  function acquireWakeLock() {
+    try {
+      if (!("wakeLock" in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== "function") return;
+      if (document.visibilityState !== "visible") return;
+      if (wakeLockSentinel || wakeLockBusy) return;
+      wakeLockBusy = true;
+      var req = navigator.wakeLock.request("screen");
+      if (!req || typeof req.then !== "function") { wakeLockBusy = false; return; }
+      req.then(function (sentinel) {
+        wakeLockBusy = false;
+        wakeLockSentinel = sentinel;
+        try { console.debug("[wakeLock] 화면 유지 켜짐"); } catch (e) {}
+        if (sentinel && typeof sentinel.addEventListener === "function") {
+          sentinel.addEventListener("release", function () {
+            if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
+            try { console.debug("[wakeLock] 화면 유지 풀림"); } catch (e) {}
+          });
+        }
+      }).catch(function (err) {
+        wakeLockBusy = false;
+        try { console.debug("[wakeLock] 요청 거절(무시):", err && err.name); } catch (e) {}
+      });
+    } catch (e) {
+      wakeLockBusy = false;
+      try { console.debug("[wakeLock] 오류(무시):", e && e.name); } catch (e2) {}
+    }
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") {
+      acquireWakeLock();
+    } else {
+      wakeLockSentinel = null; // 화면이 가려지면 브라우저가 자동 해제하므로 다시 보일 때 새로 잡는다
+    }
+  });
+  try {
+    document.addEventListener("pointerdown", acquireWakeLock, { passive: true, once: true });
+    document.addEventListener("touchstart", acquireWakeLock, { passive: true, once: true });
+  } catch (e) {
+    document.addEventListener("pointerdown", acquireWakeLock, false);
+    document.addEventListener("touchstart", acquireWakeLock, false);
+  }
 
   document.getElementById("subModalClose").addEventListener("click", function () {
     document.getElementById("subModalBackdrop").classList.remove("open");

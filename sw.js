@@ -1,6 +1,6 @@
 // 도깨비터 행운 번호 패드 — 최소 서비스 워커
 // 페이지 갱신이 즉시 반영되도록 network-first로 동작하고, 오프라인일 때만 캐시를 쓴다.
-const CACHE_NAME = 'dokkaebi-pad-v3';
+const CACHE_NAME = 'dokkaebi-pad-v4';
 
 self.addEventListener('install', function (event) {
   self.skipWaiting();
