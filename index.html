@@ -387,6 +387,35 @@
   .draw-btn:active { transform: scale(0.97); }
   .draw-btn.accent { background: var(--sel-bg); color: var(--sel-fg); }
 
+  /* 은은한 호흡 펄스(시선 유도용) — 네 곳의 주기·시작 지연을 서로 다르게 둬서 동시에 깜빡이지 않게 한다.
+     밝기는 기준 상태보다 어둡게 내려가지 않으므로 가독성·대비는 그대로다.
+     (화면 흐림 방지는 JS의 Screen Wake Lock이 담당) */
+  @keyframes heroPulse {
+    0%, 100% { text-shadow: 0 0 5px rgba(255, 224, 138, 0.15), 0 1px 2px rgba(0, 0, 0, 0.35); }
+    50% { text-shadow: 0 0 14px rgba(255, 224, 138, 0.95), 0 0 30px rgba(255, 186, 72, 0.6), 0 1px 2px rgba(0, 0, 0, 0.35); }
+  }
+  @keyframes secTitlePulse {
+    0%, 100% { color: var(--text); text-shadow: 0 0 0 rgba(245, 158, 11, 0); }
+    50% { color: var(--accent); text-shadow: 0 0 10px rgba(245, 158, 11, 0.55); }
+  }
+  @keyframes algoPulse {
+    0%, 100% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 0 0 rgba(253, 230, 138, 0); }
+    50% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), 0 0 0 4px rgba(253, 230, 138, 0.8), 0 0 22px 6px rgba(245, 158, 11, 0.55); }
+  }
+  @keyframes reasonPulse {
+    0%, 100% { color: var(--text); text-shadow: 0 0 0 rgba(245, 158, 11, 0); }
+    50% { color: var(--accent); text-shadow: 0 0 12px rgba(245, 158, 11, 0.55); }
+  }
+  @keyframes drawBtnPulse {
+    0%, 100% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14), 0 0 0 0 rgba(245, 158, 11, 0); }
+    50% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), 0 0 18px 3px rgba(245, 158, 11, 0.65); }
+  }
+  .hero-title { animation: heroPulse 2s ease-in-out 0s infinite; }
+  .algo-card .sec-title { animation: secTitlePulse 3.8s ease-in-out 1.3s infinite; }
+  .algo-btn.active { animation: algoPulse 2.6s ease-in-out 0.5s infinite; }
+  #reasonTxt { animation: reasonPulse 2.6s ease-in-out 0.5s infinite; }
+  #drawBtn { animation: drawBtnPulse 3.2s ease-in-out 1.9s infinite; }
+
   .games-box {
     display: flex;
     flex-direction: column;
@@ -644,6 +673,9 @@
     .ball { width: clamp(34px, 4.375vw, 56px); height: clamp(34px, 4.375vw, 56px); font-size: clamp(16px, 2.11vw, 27px); }
     .notice-card { padding: 8px clamp(8px, 0.94vw, 12px); }
     .notice-txt { font-size: clamp(19px, 2.36vw, 30px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title, .algo-card .sec-title, .algo-btn.active, #reasonTxt, #drawBtn { animation: none; }
   }
 </style>
 <link rel="manifest" href="./manifest.json">
